@@ -1,0 +1,150 @@
+@import "tailwindcss";
+
+@import "slick-carousel/slick/slick.css";
+@import "slick-carousel/slick/slick-theme.css";
+
+/* =========================
+   ROOT THEME VARIABLES
+========================= */
+:root {
+  --bg-main: #020617;
+  --bg-card: rgba(15, 23, 42, 0.65);
+  --border-glass: rgba(255, 255, 255, 0.08);
+  --accent-blue: #38bdf8;
+  --accent-cyan: #22d3ee;
+}
+
+/* =========================
+   BASE STYLES
+========================= */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: radial-gradient(
+      circle at top,
+      rgba(56, 189, 248, 0.08),
+      transparent 40%
+    ),
+    var(--bg-main);
+  color: white;
+  font-family: "Inter", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+/* =========================
+   GLASSMORPHISM UTILITIES
+========================= */
+.glass {
+  background: var(--bg-card);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid var(--border-glass);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.7);
+}
+
+/* =========================
+   NEON GLOW EFFECTS
+========================= */
+.glow-blue {
+  box-shadow:
+    0 0 20px rgba(56, 189, 248, 0.6),
+    0 0 60px rgba(56, 189, 248, 0.25);
+}
+
+.glow-cyan {
+  box-shadow:
+    0 0 20px rgba(34, 211, 238, 0.6),
+    0 0 60px rgba(34, 211, 238, 0.25);
+}
+
+/* =========================
+   TEXT GRADIENTS
+========================= */
+.text-gradient {
+  background: linear-gradient(
+    90deg,
+    var(--accent-blue),
+    var(--accent-cyan),
+    var(--accent-blue)
+  );
+  background-size: 200% 200%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: gradientMove 5s ease infinite;
+}
+
+/* =========================
+   BUTTON ENHANCEMENTS
+========================= */
+.btn-glow {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-glow::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    120deg,
+    transparent,
+    rgba(255, 255, 255, 0.25),
+    transparent
+  );
+  transform: translateX(-100%);
+  transition: transform 0.6s ease;
+}
+
+.btn-glow:hover::after {
+  transform: translateX(100%);
+}
+
+/* =========================
+   SLICK CAROUSEL POLISH
+========================= */
+.slick-slide {
+  padding: 0 10px;
+}
+
+.slick-dots li button:before {
+  color: var(--accent-cyan);
+  opacity: 0.5;
+}
+
+.slick-dots li.slick-active button:before {
+  color: var(--accent-blue);
+  opacity: 1;
+}
+
+/* =========================
+   SCROLLBAR (MODERN)
+========================= */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #020617;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(
+    180deg,
+    var(--accent-blue),
+    var(--accent-cyan)
+  );
+  border-radius: 10px;
+}
+
+/* =========================
+   ANIMATIONS
+========================= */
+@keyframes gradientMove {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
